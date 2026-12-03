@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bhushan - Developer Portfolio</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Scroll-driven background animation (frames in /frames) -->
+    <canvas class="scroll-bg" id="bgCanvas" aria-hidden="true"></canvas>
+
+    <!-- Scroll progress bar + cursor glow -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <nav>
+
+            <div class="left">
+                Bhushan's Portfolio
+            </div>
+
+            <!-- Hamburger button (mobile) -->
+            <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="right" id="navLinks">
+
+                <ul>
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#skills">Skills</a>
+                    </li>
+
+                    <li>
+                        <a href="#projects">Projects</a>
+                    </li>
+
+                    <li>
+                        <a href="#education">Education</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- ================= HOME SECTION ================= -->
+
+        <section id="home" class="firstSection">
+
+            <div class="leftSection">
+
+                Hi, My name is
+                <span class="purple">Bhushan</span>
+
+                <div>
+                    and I am a Passionate
+                </div>
+
+                <span id="element"></span>
+
+
+                <!-- HOME BUTTONS -->
+
+                <div class="home-buttons">
+
+                    <a href="#projects" class="btn primary-btn">
+                        View My Projects
+                    </a>
+
+                    <a href="Bhushan_resume.pdf" class="btn secondary-btn" download>
+                        Download Resume
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <hr>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section id="about" class="secondSection">
+
+            <span class="text-gray">
+                Know about me
+            </span>
+
+            <h1>
+                ABOUT ME
+            </h1>
+
+
+            <div class="about-container">
+
+
+                <!-- ABOUT IMAGE -->
+
+                <div class="about-image">
+
+                    <img src="about.png" alt="Bhushan">
+
+                </div>
+
+
+                <!-- ABOUT CONTENT -->
+
+                <div class="about-content">
+
+                    <p>
+
+                        Hi! I'm
+                        <span class="purple">Bhushan</span>,
+                        a Computer Science student passionate about
+                        technology, programming, and solving real-world
+                        problems.
+
+                        <br><br>
+
+                        I enjoy turning ideas into meaningful projects
+                        and constantly improving my development skills.
+                        I'm currently learning various programming
+                        languages, SQL, Data Analysis, and Web Development
+                        to become a skilled software developer.
+
+                        <br><br>
+
+                        I love exploring new technologies, building
+                        responsive websites, creating user-friendly
+                        interfaces, and challenging myself with exciting
+                        coding projects.
+
+                        <br><br>
+
+                        My goal is to become a professional developer
+                        who builds impactful digital solutions that make
+                        people's lives easier.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SKILLS SECTION ================= -->
+
+        <section id="skills" class="skills-section">
+
+            <span class="text-gray">
+                What I work with
+            </span>
+
+            <h1>
+                MY SKILLS
+            </h1>
+
+            <div class="skills-container">
+
+                <!-- Programming -->
+
+                <div class="skill-category">
+
+                    <h2>
+                        <i class="fa-solid fa-code"></i>
+                        Programming
+                    </h2>
+
+                    <div class="skill-cards">
+
+                        <div class="skill-card">
+                            <i class="fa-brands fa-python"></i>
+                            <span>Python</span>
+                        </div>
+
+                        <div class="skill-card">
+                            <i class="fa-solid fa-c"></i>
+                            <span>C</span>
+                        </div>
+
+                        <div class="skill-card">
+                            <i class="fa-brands fa-java"></i>
+                            <span>Java</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Web Development -->
+
+                <div class="skill-category">
+
+                    <h2>
+                        <i class="fa-solid fa-globe"></i>
+                        Web Development
+                    </h2>
+
+                    <div class="skill-cards">
+
+                        <div class="skill-card">
+                            <i class="fa-brands fa-html5"></i>
+                            <span>HTML</span>
+                        </div>
+
+                        <div class="skill-card">
+                            <i class="fa-brands fa-css3-alt"></i>
+                            <span>CSS</span>
+                        </div>
+
+                        <div class="skill-card">
+                            <i class="fa-brands fa-js"></i>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Database -->
+
+                <div class="skill-category">
+
+                    <h2>
+                        <i class="fa-solid fa-database"></i>
+                        Database
+                    </h2>
+
+                    <div class="skill-cards">
+
+                        <div class="skill-card">
+
+                            <i class="fa-solid fa-database"></i>
+
+                            <span>
+                                SQL
+                            </span>
+
+                        </div>
+
+                        <div class="skill-card">
+
+                            <i class="fa-solid fa-server"></i>
+
+                            <span>
+                                MySQL
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tools -->
+
+                <div class="skill-category">
+
+                    <h2>
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        Tools
+                    </h2>
+
+                    <div class="skill-cards">
+
+                        <div class="skill-card">
+
+                            <i class="fa-brands fa-github"></i>
+
+                            <span>
+                                GitHub
+                            </span>
+
+                        </div>
+
+                        <div class="skill-card">
+
+                            <i class="fa-brands fa-git-alt"></i>
+
+                            <span>
+                                Git
+                            </span>
+
+                        </div>
+
+                        <div class="skill-card">
+
+                            <i class="fa-solid fa-code"></i>
+
+                            <span>
+                                VS Code
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= PROJECTS SECTION ================= -->
+
+        <section id="projects" class="projects-section">
+
+            <span class="text-gray">
+                What I have built
+            </span>
+
+            <h1>
+                MY PROJECTS
+            </h1>
+
+
+            <div class="projects-container">
+
+
+                <!-- SKYMANAGE 2.0 -->
+
+                <div class="project-card">
+
+                    <!-- Project Image -->
+
+                    <div class="project-image">
+
+                        <img src="skymanage.png" alt="SkyManage 2.0 Airport Management System">
+
+                    </div>
+
+
+                    <!-- Project Content -->
+
+                    <div class="project-content">
+
+                        <h2>
+                            SkyManage 2.0
+                        </h2>
+
+                        <p>
+
+                            SkyManage 2.0 is a full-stack Airport Management
+                            and Flight Booking System with role-based Passenger
+                            and Admin portals. Passengers can search flights,
+                            book tickets and manage bookings, while admins
+                            manage flights, airlines, gates, employees and
+                            view revenue reports.
+
+                        </p>
+
+
+                        <!-- Technologies -->
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>MySQL</span>
+                            <span>Jinja2</span>
+                            <span>Chart.js</span>
+                            <span>HTML/CSS/JS</span>
+
+                        </div>
+
+
+                        <!-- Project Buttons -->
+
+                        <div class="project-buttons">
+
+                            <a href="https://github.com/bhushancodes07/SkyManage2.0" target="_blank"
+                                class="project-btn">
+
+                                <i class="fa-brands fa-github"></i>
+                                GitHub
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHATUR CHATBOT -->
+
+                <div class="project-card">
+
+                    <!-- Project Image -->
+
+                    <div class="project-image">
+
+                        <img src="chatur.png" alt="Chatur Chatbot">
+
+                    </div>
+
+
+                    <!-- Project Content -->
+
+                    <div class="project-content">
+
+                        <h2>
+                            Chatur Chatbot
+                        </h2>
+
+                        <p>
+
+                            Chatur is an AI-powered chatbot developed using
+                            Python. It provides an interactive chat interface
+                            and is designed to assist users with their queries.
+
+                        </p>
+
+
+                        <!-- Technologies -->
+
+                        <div class="project-tech">
+
+                            <span>Python</span>
+                            <span>Tkinter</span>
+                            <span>AI</span>
+
+                        </div>
+
+
+                        <!-- Project Buttons -->
+
+                        <div class="project-buttons">
+
+                            <a href="https://github.com/bhushancodes07/chatur_chatbot" target="_blank"
+                                class="project-btn">
+
+                                <i class="fa-brands fa-github"></i>
+                                GitHub
+
+                            </a>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+        <!-- ================= EDUCATION SECTION ================= -->
+
+        <section id="education" class="education-section">
+
+            <span class="text-gray">
+                My academic journey
+            </span>
+
+            <h1>
+                EDUCATION
+            </h1>
+
+            <div class="education-timeline">
+
+                <!-- Timeline Item -->
+
+                <div class="timeline-item">
+
+                    <!-- Timeline Dot -->
+
+                    <div class="timeline-dot">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+
+                    <!-- Timeline Content -->
+
+                    <div class="timeline-content">
+
+                        <span class="timeline-date">
+                            2025 - Present
+                        </span>
+
+                        <h2>
+                            B.Tech in Computer Engineering
+                        </h2>
+
+                        <h3>
+                            XIE, Mumbai
+                        </h3>
+
+                        <p>
+                            Currently pursuing a Bachelor's degree in
+                            Computer Engineering with a focus on programming,
+                            software development, web technologies and
+                            problem solving.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= CONTACT SECTION ================= -->
+
+        <section id="contact" class="contact-section">
+
+            <span class="text-gray">
+                Get in touch
+            </span>
+
+            <h1>
+                CONTACT ME
+            </h1>
+
+
+            <div class="contact-container">
+
+
+                <!-- LEFT SECTION -->
+
+                <div class="contact-left">
+
+                    <h2>
+                        Let's Connect
+                    </h2>
+
+                    <p>
+                        Have a project idea, internship opportunity,
+                        or just want to connect? Feel free to reach out.
+                        I'd love to hear from you❤️.
+                    </p>
+
+
+                    <!-- Contact Information -->
+
+                    <div class="contact-info">
+
+                        <!-- Email -->
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+
+                            <div>
+                                <h4>Email</h4>
+
+                                <a href="mailto:bhushanbaviskar663@gmail.com">
+                                    bhushanbaviskar663@gmail.com
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <!-- LinkedIn -->
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+
+                            <div>
+                                <h4>LinkedIn</h4>
+
+                                <a href="https://www.linkedin.com/in/bhushan-baviskar-4156163ba?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                                    target="_blank">
+                                    Connect with me
+                                </a>
+                            </div>
+
+                        </div>
+
+
+                        <!-- GitHub -->
+
+                        <div class="contact-item">
+
+                            <div class="contact-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+
+                            <div>
+                                <h4>GitHub</h4>
+
+                                <a href="https://github.com/bhushancodes07" target="_blank">
+                                    View my projects
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SECTION -->
+
+                <div class="contact-right">
+
+                    <h2>
+                        Send Me a Message
+                    </h2>
+
+
+                    <form id="contactForm" action="https://formspree.io/f/mljrdqnk" method="POST">
+
+                        <!-- Name -->
+                        <div class="input-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="input-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="input-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Enter subject" required>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="input-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Write your message..."
+                                required></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="contact-btn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send Message
+                        </button>
+
+                    </form>
+
+                    <!-- Thank You Message - sibling of the form, shown after successful submit -->
+                    <div id="thankYouMsg" class="thank-you-message">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3>Message Sent!</h3>
+                        <p>Thanks for reaching out. I'll get back to you soon.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer">
+
+
+            <!-- Portfolio -->
+
+            <div class="first-footer">
+
+                <h3>
+                    Bhushan's
+                    <span class="purple">Portfolio</span>
+                </h3>
+
+                <p>
+
+                    A passionate developer focused on creating
+                    modern, responsive and user-friendly digital
+                    experiences.
+
+                </p>
+
+                <a href="Bhushan_resume.pdf" class="resume-btn" download>
+                    Download Resume
+                </a>
+
+            </div>
+
+
+            <!-- Quick Links -->
+
+            <div class="second-footer">
+
+                <h4>
+                    QUICK LINKS
+                </h4>
+
+                <ul>
+
+                    <li>
+                        <a href="#home">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#about">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#projects">
+                            Projects
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Explore -->
+
+            <div class="third-footer">
+
+                <h4>
+                    EXPLORE
+                </h4>
+
+                <ul>
+
+                    <li>
+                        <a href="#skills">
+                            Skills
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#projects">
+                            My Projects
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#education">
+                            Education
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            Let's Connect
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Social Links -->
+
+            <div class="fourth-footer">
+
+                <h4>
+                    CONNECT WITH ME
+                </h4>
+
+                <div class="social-links">
+
+                    <a href="https://github.com/bhushancodes07" target="_blank">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/bhushan-baviskar-4156163ba?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                        target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="mailto:bhushanbaviskar663@gmail.com">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+
+        <div class="footer-bottom">
+
+            <div class="footer-rights">
+
+                © 2026 Bhushan Baviskar.
+                All Rights Reserved.
+
+            </div>
+
+            <div class="footer-credit">
+
+                Designed & Developed by
+                <span>Bhushan</span> 💻
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= AI ASSISTANT ================= -->
+
+    <div class="ai-assistant" id="aiAssistant">
+
+        <span class="ai-hint" id="aiHint">Ask me about Bhushan</span>
+
+        <button class="ai-fab" id="aiFab" type="button" aria-label="Open portfolio assistant" aria-expanded="false"
+            aria-controls="aiPanel">
+            <svg class="ai-robot ai-fab-open" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <line x1="16" y1="4" x2="16" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle class="ai-ant" cx="16" cy="3.5" r="2" fill="currentColor" />
+                <rect x="5" y="8" width="22" height="17" rx="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <rect x="1.5" y="14" width="2.5" height="6" rx="1.2" fill="currentColor" />
+                <rect x="28" y="14" width="2.5" height="6" rx="1.2" fill="currentColor" />
+                <circle class="ai-eye" cx="12" cy="16" r="2.2" fill="currentColor" />
+                <circle class="ai-eye" cx="20" cy="16" r="2.2" fill="currentColor" />
+                <path d="M12 21.2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            </svg>
+            <i class="fa-solid fa-xmark ai-fab-close"></i>
+        </button>
+
+        <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Portfolio assistant" aria-hidden="true"
+            tabindex="-1">
+
+            <div class="ai-header-bar">
+
+                <div class="ai-avatar">
+                    <svg class="ai-robot " viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <line x1="16" y1="4" x2="16" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle class="ai-ant" cx="16" cy="3.5" r="2" fill="currentColor" />
+                <rect x="5" y="8" width="22" height="17" rx="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <rect x="1.5" y="14" width="2.5" height="6" rx="1.2" fill="currentColor" />
+                <rect x="28" y="14" width="2.5" height="6" rx="1.2" fill="currentColor" />
+                <circle class="ai-eye" cx="12" cy="16" r="2.2" fill="currentColor" />
+                <circle class="ai-eye" cx="20" cy="16" r="2.2" fill="currentColor" />
+                <path d="M12 21.2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            </svg>
+                </div>
+
+                <div class="ai-title">
+                    <strong>Bhushan's Assistant</strong>
+                    <span><i class="ai-online"></i> Pick a question below</span>
+                </div>
+
+                <button class="ai-icon-btn" id="aiReset" type="button" aria-label="Restart chat" title="Restart chat">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+
+                <button class="ai-icon-btn" id="aiClose" type="button" aria-label="Close assistant"
+                    title="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div class="ai-messages" id="aiMessages" role="log" aria-live="polite"></div>
+
+            <div class="ai-suggest">
+                <p class="ai-suggest-title">Suggested questions</p>
+                <div class="ai-chips" id="aiChips"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= TYPED.JS ================= -->
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+
+
+    <script>
+
+        var typed = new Typed('#element', {
+
+            strings: [
+                'Python Developer',
+                'Web Developer',
+                'Frontend Developer',
+                'UI/UX Designer'
+            ],
+
+            typeSpeed: 50,
+            backSpeed: 50,
+            loop: true
+
+        });
+
+    </script>
+
+    <!-- ================= CONTACT FORM (AJAX SUBMIT) ================= -->
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const contactForm = document.getElementById('contactForm');
+            const thankYouMsg = document.getElementById('thankYouMsg');
+
+            if (!contactForm) {
+                console.error('contactForm not found — check the form id in your HTML.');
+                return;
+            }
+
+            contactForm.addEventListener('submit', function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                const formData = new FormData(contactForm);
+
+                fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                })
+                    .then(response => {
+                        if (response.ok) {
+                            contactForm.style.display = 'none';
+                            thankYouMsg.style.display = 'flex';
+                            contactForm.reset();
+                        } else {
+                            response.json().then(data => {
+                                console.error('Formspree error:', data);
+                                alert('Oops! Something went wrong. Please try again.');
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        console.error('Network error:', err);
+                        alert('Network error. Please check your connection and try again.');
+                    });
+
+            });
+
+        });
+
+    </script>
+
+    <!-- ================= UI ENHANCEMENTS ================= -->
+
+    <script>
+
+        (function () {
+
+            const nav = document.querySelector('nav');
+            const toggle = document.querySelector('.menu-toggle');
+            const links = document.querySelectorAll('nav ul li a');
+            const progress = document.getElementById('scrollProgress');
+            const glow = document.getElementById('cursorGlow');
+
+
+            /* ---------- Mobile menu ---------- */
+
+            function closeMenu() {
+                nav.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+
+            toggle.addEventListener('click', function () {
+                const isOpen = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            links.forEach(function (a) {
+                a.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!nav.contains(e.target)) closeMenu();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 800) closeMenu();
+            });
+
+
+            /* ---------- Scroll progress + active nav link ---------- */
+
+            const pairs = Array.from(links).map(function (a) {
+                return { link: a, section: document.querySelector(a.getAttribute('href')) };
+            }).filter(function (p) { return p.section; });
+
+            let ticking = false;
+
+            function update() {
+
+                const doc = document.documentElement;
+                const max = doc.scrollHeight - doc.clientHeight;
+                const ratio = max > 0 ? window.scrollY / max : 0;
+
+                progress.style.transform = 'scaleX(' + Math.min(Math.max(ratio, 0), 1) + ')';
+
+                let current = pairs[0];
+
+                pairs.forEach(function (p) {
+                    if (p.section.getBoundingClientRect().top <= 140) current = p;
+                });
+
+                if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+                    current = pairs[pairs.length - 1];
+                }
+
+                pairs.forEach(function (p) {
+                    p.link.classList.toggle('active', p === current);
+                });
+
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            }, { passive: true });
+
+            window.addEventListener('resize', update);
+            update();
+
+
+            /* ---------- Cursor glow (mouse devices only) ---------- */
+
+            if (glow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+
+                let x = 0, y = 0, frame = null;
+
+                window.addEventListener('mousemove', function (e) {
+
+                    x = e.clientX;
+                    y = e.clientY;
+                    glow.classList.add('active');
+
+                    if (!frame) {
+                        frame = requestAnimationFrame(function () {
+                            glow.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+                            frame = null;
+                        });
+                    }
+                });
+
+                document.addEventListener('mouseleave', function () {
+                    glow.classList.remove('active');
+                });
+            }
+
+
+            /* ---------- Scroll reveal ---------- */
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if ('IntersectionObserver' in window && !reduceMotion) {
+
+                const targets = document.querySelectorAll(
+                    '.leftSection, section .text-gray, section h1, ' +
+                    '.about-image, .about-content, .skill-category, .project-card, ' +
+                    '.timeline-item, .contact-left, .contact-right, .footer > div'
+                );
+
+                const counts = new Map();
+
+                const observer = new IntersectionObserver(function (entries) {
+
+                    entries.forEach(function (entry) {
+
+                        if (!entry.isIntersecting) return;
+
+                        const el = entry.target;
+                        el.classList.add('is-visible');
+                        observer.unobserve(el);
+
+                        // Remove helper classes afterwards so hover effects keep working normally
+                        setTimeout(function () {
+                            el.classList.remove('reveal', 'is-visible');
+                        }, 1300);
+                    });
+
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+                targets.forEach(function (el) {
+
+                    const parent = el.parentElement;
+                    const index = counts.get(parent) || 0;
+                    counts.set(parent, index + 1);
+
+                    el.style.setProperty('--delay', (Math.min(index, 4) * 0.1) + 's');
+                    el.classList.add('reveal');
+                    observer.observe(el);
+                });
+            }
+
+        })();
+
+    </script>
+
+    <!-- ================= AI ASSISTANT SCRIPT ================= -->
+
+    <script>
+
+        (function () {
+
+            const root = document.getElementById('aiAssistant');
+            const fab = document.getElementById('aiFab');
+            const panel = document.getElementById('aiPanel');
+            const closeBtn = document.getElementById('aiClose');
+            const resetBtn = document.getElementById('aiReset');
+            const messages = document.getElementById('aiMessages');
+            const chipsBox = document.getElementById('aiChips');
+            const hint = document.getElementById('aiHint');
+
+            if (!root || !fab || !panel) return;
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* ====== EDIT YOUR QUESTIONS & ANSWERS HERE ====== */
+
+            const QA = [
+
+                {
+                    q: 'Who is Bhushan?',
+                    a: "Bhushan is a B.Tech Computer Engineering student at XIE, Mumbai. He is passionate about technology, programming and solving real-world problems, and he enjoys turning ideas into projects, building responsive websites and creating user-friendly interfaces.\n\nHis goal is to become a professional developer who builds impactful digital solutions that make people's lives easier.",
+                    actions: [{ label: 'About me', href: '#about', icon: 'fa-user' }]
+                },
+
+                {
+                    q: 'What are his skills?',
+                    a: "Here is what Bhushan works with:\n\n• Programming: Python, C, Java\n• Web Development: HTML, CSS, JavaScript\n• Database: SQL, MySQL\n• Tools: Git, GitHub, VS Code\n\nHe also uses Flask for backend development in his SkyManage project.",
+                    actions: [{ label: 'See skills', href: '#skills', icon: 'fa-code' }]
+                },
+
+                {
+                    q: 'What has he built?',
+                    a: "Bhushan has built two main projects so far:\n\n1. SkyManage 2.0: a full-stack airport management and flight booking system built with Flask and MySQL.\n2. Chatur Chatbot: an AI-powered chatbot built with Python and Tkinter.\n\nAsk me about either one for more details.",
+                    actions: [{ label: 'View projects', href: '#projects', icon: 'fa-folder-open' }]
+                },
+
+                {
+                    q: 'Tell me about SkyManage 2.0',
+                    a: "SkyManage 2.0 is a full-stack airport management and flight booking platform with separate Passenger and Admin portals.\n\n• Passengers can search flights, book tickets and manage their bookings.\n• Admins manage flights, airlines, gates and employees, and can view revenue reports.\n\nTech stack: Python, Flask, MySQL, Jinja2, Chart.js, HTML/CSS/JS.",
+                    actions: [{ label: 'View on GitHub', href: 'https://github.com/bhushancodes07/SkyManage2.0', icon: 'fa-brands fa-github' }]
+                },
+
+                {
+                    q: 'Tell me about Chatur',
+                    a: "Chatur is an AI-powered chatbot built with Python. It has an interactive chat interface made with Tkinter and is designed to help users with their queries.\n\nTech stack: Python, Tkinter.",
+                    actions: [{ label: 'View on GitHub', href: 'https://github.com/bhushancodes07/chatur_chatbot', icon: 'fa-brands fa-github' }]
+                },
+
+                {
+                    q: 'Where does he study?',
+                    a: "Bhushan is pursuing a B.Tech in Computer Engineering at XIE, Mumbai (2025 to present), with a focus on programming, software development, web technologies and problem solving.",
+                    actions: [{ label: 'Education', href: '#education', icon: 'fa-graduation-cap' }]
+                },
+
+                {
+                    q: 'What is he learning?',
+                    a: "He is currently learning more programming languages, SQL, Data Analysis and Web Development, with the aim of becoming a skilled software developer. He keeps improving by building projects like SkyManage 2.0.",
+                    actions: []
+                },
+
+                {
+                    q: 'How can I contact him?',
+                    a: "The best way to reach Bhushan is by email: bhushanbaviskar663@gmail.com\n\nHe is happy to hear about project ideas, internship opportunities, or just to connect. You can also find him on LinkedIn and GitHub.",
+                    actions: [
+                        { label: 'Send email', href: 'mailto:bhushanbaviskar663@gmail.com', icon: 'fa-solid fa-envelope' },
+                        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bhushan-baviskar-4156163ba', icon: 'fa-brands fa-linkedin-in' },
+                        { label: 'GitHub', href: 'https://github.com/bhushancodes07', icon: 'fa-brands fa-github' },
+                        { label: 'Contact form', href: '#contact', icon: 'fa-solid fa-paper-plane' }
+                    ]
+                },
+
+                {
+                    q: 'Can I get his resume?',
+                    a: "Yes! You can download Bhushan's resume as a PDF using the button below.",
+                    actions: [{ label: 'Download resume', href: 'Bhushan_resume.pdf', icon: 'fa-solid fa-download', download: true }]
+                }
+            ];
+
+            const GREETING = "Hi! I'm Bhushan's portfolio assistant 👋 Pick a question below and I'll tell you about him.";
+
+            /* ====== LOGIC ====== */
+
+            let runId = 0;
+            let pending = null;   // the answer currently being typed (so it can be skipped)
+            let started = false;
+
+            function scrollDown() {
+                messages.scrollTo({ top: messages.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+            }
+
+            function addMessage(role) {
+                const div = document.createElement('div');
+                div.className = 'ai-msg ' + role;
+                messages.appendChild(div);
+                scrollDown();
+                return div;
+            }
+
+            function addBot(text) {
+                const bubble = addMessage('bot');
+                const p = document.createElement('div');
+                p.className = 'ai-text';
+                p.textContent = text;
+                bubble.appendChild(p);
+                return bubble;
+            }
+
+            function buildActions(list) {
+
+                const wrap = document.createElement('div');
+                wrap.className = 'ai-actions';
+
+                list.forEach(function (item) {
+
+                    const a = document.createElement('a');
+                    a.className = 'ai-action';
+                    a.href = item.href;
+
+                    if (item.download) a.setAttribute('download', '');
+
+                    if (/^https?:/.test(item.href)) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+
+                    if (item.href.charAt(0) === '#') {
+                        a.addEventListener('click', closePanel);
+                    }
+
+                    const icon = document.createElement('i');
+                    icon.className = (item.icon.indexOf('fa-solid') === 0 || item.icon.indexOf('fa-brands') === 0)
+                        ? item.icon
+                        : 'fa-solid ' + item.icon;
+
+                    a.appendChild(icon);
+                    a.appendChild(document.createTextNode(' ' + item.label));
+                    wrap.appendChild(a);
+                });
+
+                return wrap;
+            }
+
+            function ask(index) {
+
+                // If an answer is still being typed, finish it instantly so the next question can start
+                if (pending) pending.skip();
+
+                const item = QA[index];
+                const myRun = runId;
+
+                const userMsg = addMessage('user');
+                userMsg.textContent = item.q;
+
+                // typing indicator
+                const typing = addMessage('bot');
+                typing.classList.add('ai-typing');
+                typing.setAttribute('aria-label', 'Assistant is typing');
+                typing.innerHTML = '<span></span><span></span><span></span>';
+
+                let typingTimer = null;
+                let revealTimer = null;
+                let bubble = null;
+                let textEl = null;
+                let done = false;
+
+                function makeBubble() {
+                    bubble = addMessage('bot');
+                    textEl = document.createElement('div');
+                    textEl.className = 'ai-text';
+                    bubble.appendChild(textEl);
+                }
+
+                function renderFull() {
+
+                    if (done) return;
+                    done = true;
+
+                    clearTimeout(typingTimer);
+                    clearInterval(revealTimer);
+
+                    if (typing.parentNode) typing.remove();
+                    if (!bubble) makeBubble();
+
+                    textEl.textContent = item.a;
+
+                    if (item.actions && item.actions.length) {
+                        bubble.appendChild(buildActions(item.actions));
+                    }
+
+                    if (pending === handle) pending = null;
+                    scrollDown();
+                }
+
+                const handle = { skip: renderFull };
+                pending = handle;
+
+                typingTimer = setTimeout(function () {
+
+                    if (myRun !== runId || done) return;
+
+                    typing.remove();
+                    makeBubble();
+
+                    if (reduceMotion) {
+                        renderFull();
+                        return;
+                    }
+
+                    // word-by-word reveal
+                    const words = item.a.split(' ');
+                    let i = 0;
+
+                    revealTimer = setInterval(function () {
+
+                        if (myRun !== runId) { clearInterval(revealTimer); return; }
+
+                        i += 2;
+                        textEl.textContent = words.slice(0, i).join(' ');
+                        scrollDown();
+
+                        if (i >= words.length) renderFull();
+
+                    }, 30);
+
+                }, reduceMotion ? 0 : 700);
+            }
+
+            function renderChips() {
+
+                chipsBox.innerHTML = '';
+
+                QA.forEach(function (item, index) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'ai-chip';
+                    b.textContent = item.q;
+                    b.addEventListener('click', function () { ask(index); });
+                    chipsBox.appendChild(b);
+                });
+            }
+
+            function startChat() {
+                runId++;
+                pending = null;
+                messages.innerHTML = '';
+                renderChips();
+                addBot(GREETING);
+                started = true;
+            }
+
+            function openPanel() {
+                root.classList.add('open');
+                panel.setAttribute('aria-hidden', 'false');
+                fab.setAttribute('aria-expanded', 'true');
+                fab.setAttribute('aria-label', 'Close portfolio assistant');
+                hint.classList.remove('show');
+                if (!started) startChat();
+                setTimeout(function () { panel.focus({ preventScroll: true }); }, 50);
+            }
+
+            function closePanel() {
+                root.classList.remove('open');
+                panel.setAttribute('aria-hidden', 'true');
+                fab.setAttribute('aria-expanded', 'false');
+                fab.setAttribute('aria-label', 'Open portfolio assistant');
+            }
+
+            fab.addEventListener('click', function () {
+                root.classList.contains('open') ? closePanel() : openPanel();
+            });
+
+            closeBtn.addEventListener('click', function () {
+                closePanel();
+                fab.focus();
+            });
+
+            resetBtn.addEventListener('click', startChat);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && root.classList.contains('open')) {
+                    closePanel();
+                    fab.focus();
+                }
+            });
+
+            // small "Ask me" label: shows once after a moment, then hides itself
+            setTimeout(function () {
+                if (!root.classList.contains('open')) {
+                    hint.classList.add('show');
+                    setTimeout(function () { hint.classList.remove('show'); }, 7000);
+                }
+            }, 2500);
+
+        })();
+
+    </script>
+
+    <!-- ================= SCROLL-DRIVEN BACKGROUND ================= -->
+
+    <script>
+
+        (function () {
+
+            const canvas = document.getElementById('bgCanvas');
+            if (!canvas || !canvas.getContext) return;
+
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+
+            /* ====== SETTINGS ====== */
+
+            const TOTAL = 150;            // number of frames in /frames (f001.webp ... f150.webp)
+            const LIGHT = window.innerWidth <= 800 || (navigator.connection && navigator.connection.saveData);
+            const PATH = LIGHT ? 'frames-sm/f' : 'frames/f';   // phones: lighter 720p set, others: 1080p set
+            const EXT = '.webp';
+
+            // Which frame to show when each section is reached
+            const KEYS = [
+                ['home', 1],
+                ['about', 20],
+                ['skills', 61],
+                ['projects', 91],
+                ['education', 121],
+                ['contact', 150]
+            ];
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const saveData = navigator.connection && navigator.connection.saveData;
+
+            const frames = new Array(TOTAL + 1);
+            const loaded = new Array(TOTAL + 1).fill(false);
+
+            let W = 0, H = 0, lastCssW = 0, lastCssH = 0;
+            let anchors = [];
+            let current = 1, target = 1;
+            let rafId = null;
+            let dirty = true;
+            let ready = false;
+
+            function src(n) {
+                return PATH + String(n).padStart(3, '0') + EXT;
+            }
+
+            function loadFrame(n) {
+                return new Promise(function (resolve) {
+                    const img = new Image();
+                    img.onload = function () { frames[n] = img; loaded[n] = true; resolve(); };
+                    img.onerror = function () { resolve(); };
+                    img.src = src(n);
+                });
+            }
+
+            /* nearest frame that has already loaded */
+            function nearest(n) {
+                n = Math.min(Math.max(Math.round(n), 1), TOTAL);
+                if (loaded[n]) return frames[n];
+                for (let d = 1; d < TOTAL; d++) {
+                    if (n - d >= 1 && loaded[n - d]) return frames[n - d];
+                    if (n + d <= TOTAL && loaded[n + d]) return frames[n + d];
+                }
+                return null;
+            }
+
+            function resize() {
+
+                const cssW = window.innerWidth;
+                const cssH = window.innerHeight;
+
+                // ignore small height-only changes (mobile address bar showing/hiding)
+                if (cssW === lastCssW && Math.abs(cssH - lastCssH) < 160 && W) return;
+
+                lastCssW = cssW;
+                lastCssH = cssH;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = Math.round(cssW * dpr);
+                H = Math.round(cssH * dpr);
+                canvas.width = W;
+                canvas.height = H;
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+
+                dirty = true;
+                computeAnchors();
+                schedule();
+            }
+
+            function computeAnchors() {
+
+                const doc = document.documentElement;
+                const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+
+                anchors = KEYS.map(function (k) {
+                    if (k[0] === 'home') return 0;
+                    const el = document.getElementById(k[0]);
+                    if (!el) return 0;
+                    const y = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3;
+                    return Math.min(Math.max(y, 0), maxScroll);
+                });
+
+                for (let i = 1; i < anchors.length; i++) {
+                    if (anchors[i] <= anchors[i - 1]) anchors[i] = anchors[i - 1] + 1;
+                }
+            }
+
+            function targetFrame() {
+
+                const y = window.scrollY;
+
+                if (y <= anchors[0]) return KEYS[0][1];
+
+                for (let i = 1; i < anchors.length; i++) {
+                    if (y <= anchors[i]) {
+                        const t = (y - anchors[i - 1]) / (anchors[i] - anchors[i - 1]);
+                        return KEYS[i - 1][1] + t * (KEYS[i][1] - KEYS[i - 1][1]);
+                    }
+                }
+
+                return KEYS[KEYS.length - 1][1];
+            }
+
+            function draw() {
+
+                const img = nearest(current);
+                if (!img || !W) return;
+
+                ctx.clearRect(0, 0, W, H);
+
+                const iw = img.naturalWidth;
+                const ih = img.naturalHeight;
+                const portrait = (W / H) < 0.9;
+
+                let dw, dh, dx, dy;
+
+                if (!portrait) {
+                    // desktop / landscape: fill the screen
+                    const s = Math.max(W / iw, H / ih);
+                    dw = iw * s; dh = ih * s;
+                    dx = (W - dw) / 2; dy = (H - dh) / 2;
+                } else {
+                    // phone portrait: fit the width as a band under the navbar and fade its edges
+                    const s = W / iw;
+                    dw = iw * s; dh = ih * s;
+                    dx = 0; dy = Math.round(H * 0.1);
+                }
+
+                ctx.drawImage(img, dx, dy, dw, dh);
+
+                if (portrait) {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    const g = ctx.createLinearGradient(0, dy, 0, dy + dh);
+                    g.addColorStop(0, 'rgba(0,0,0,1)');
+                    g.addColorStop(0.2, 'rgba(0,0,0,0)');
+                    g.addColorStop(0.7, 'rgba(0,0,0,0)');
+                    g.addColorStop(1, 'rgba(0,0,0,1)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, dy, W, dh);
+                    ctx.globalCompositeOperation = 'source-over';
+                }
+
+                if (!ready) {
+                    ready = true;
+                    canvas.classList.add('is-ready');
+                }
+            }
+
+            function schedule() {
+                if (!rafId) rafId = requestAnimationFrame(tick);
+            }
+
+            function tick() {
+
+                rafId = null;
+                target = targetFrame();
+
+                const diff = target - current;
+
+                if (Math.abs(diff) > 0.05) {
+                    current += diff * 0.2;      // smooth easing toward the target frame
+                    draw();
+                    dirty = false;
+                    schedule();
+                } else if (current !== target || dirty) {
+                    current = target;
+                    draw();
+                    dirty = false;
+                }
+            }
+
+            /* ---------- Still image only (reduced motion / data saver) ---------- */
+
+            if (reduceMotion || saveData) {
+
+                const STILL = 20;
+                current = target = STILL;
+
+                loadFrame(STILL).then(function () {
+                    resize();
+                    draw();
+                });
+
+                window.addEventListener('resize', function () { lastCssW = 0; resize(); draw(); });
+                return;
+            }
+
+            /* ---------- Normal: scroll-driven ---------- */
+
+            resize();
+
+            // load coarse-to-fine so every part of the page has a frame quickly
+            const order = [];
+            const seen = {};
+
+            [10, 5, 2, 1].forEach(function (step) {
+                for (let n = 1; n <= TOTAL; n += step) {
+                    if (!seen[n]) { seen[n] = true; order.push(n); }
+                }
+            });
+
+            let next = 0;
+
+            function worker() {
+                if (next >= order.length) return;
+                const n = order[next++];
+                return loadFrame(n).then(function () {
+                    dirty = true;
+                    schedule();
+                    return worker();
+                });
+            }
+
+            for (let k = 0; k < 6; k++) worker();
+
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', resize);
+            window.addEventListener('load', function () { computeAnchors(); schedule(); });
+
+            if ('ResizeObserver' in window) {
+                new ResizeObserver(function () { computeAnchors(); schedule(); }).observe(document.body);
+            }
+
+        })();
+
+    </script>
+
+</body>
+
+</html>
