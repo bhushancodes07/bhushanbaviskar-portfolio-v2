@@ -1,0 +1,345 @@
+:root{--accent:#4da6ff;--bg:#000;--ink:#e4e7f6;--dim:#9aa2c8}
+*{box-sizing:border-box}
+html.loading{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.02rem/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+#story{position:relative;z-index:1;pointer-events:none}
+section{height:100vh;height:100svh;display:flex;align-items:center;padding:0 clamp(1.25rem,7vw,6rem)}
+section.r{justify-content:flex-end}
+
+/* type */
+h1,h2{font-family:Syne,Manrope,sans-serif;margin:0;line-height:1}
+h1{font-size:clamp(2.6rem,8.4vw,7.4rem);font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:700;letter-spacing:-.025em;margin-bottom:1rem}
+p{margin:0 0 .9rem;color:var(--dim)}
+.mask{overflow:hidden;padding-bottom:.12em}
+.mask span{display:inline-block}
+.hero{align-items:flex-end;padding-bottom:9vh}
+.hero p{max-width:30rem;margin:1rem 0 0;font-size:1.15rem}
+
+/* panels */
+.panel{pointer-events:auto;width:min(28rem,100%);padding:.2rem 0 .2rem 1.4rem;border-left:2px solid var(--accent);text-shadow:0 1px 14px #000}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-top:1px solid rgba(160,170,255,.2);padding:.85rem 0}
+.rows li:last-child{border-bottom:1px solid rgba(160,170,255,.2)}
+.rows a{display:block;text-decoration:none}
+.rows b{display:block;font:700 1.12rem Syne,sans-serif;color:var(--ink)}
+.rows a:hover b{color:var(--accent)}
+.rows small{color:var(--dim);font-size:.95rem}
+.rows em{font-style:normal;color:var(--accent);font-size:.85rem}
+.time li{display:grid;grid-template-columns:6rem 1fr;gap:1rem}
+.time span{color:var(--accent);font-size:.9rem}
+.mail{display:inline-block;font:700 clamp(1.1rem,2.4vw,1.55rem) Syne,sans-serif;text-decoration:none;border-bottom:2px solid var(--accent)}
+.links{display:flex;gap:1.3rem;margin:1.3rem 0}
+.back{font:600 .9rem Manrope,sans-serif;color:var(--ink);background:none;border:1px solid var(--accent);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+.back:hover{background:var(--accent);color:var(--bg)}
+
+/* floating labels */
+.tag{position:fixed;left:0;top:0;z-index:3;display:flex;gap:.5rem;align-items:center;padding:.4rem .85rem;border:1px solid var(--accent);border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);font:600 .82rem Manrope,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;pointer-events:none;will-change:transform}
+.tag::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.tag.hot{background:var(--accent);color:#000}
+
+/* side dots + hint */
+.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:.9rem}
+.dots button{width:.7rem;height:.7rem;padding:0;border-radius:50%;border:1.5px solid var(--accent);background:transparent;cursor:pointer;transition:background .25s,box-shadow .25s}
+.dots button.on{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hint{position:fixed;left:0;right:0;bottom:1.1rem;z-index:3;margin:0;text-align:center;font-size:.85rem;pointer-events:none;padding:0 1rem}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);text-align:center}
+#loader p{font:700 1.4rem Syne,sans-serif;color:var(--ink);margin:0 0 1rem}
+.track{width:min(16rem,70vw);height:2px;background:rgba(255,255,255,.12);margin:0 auto .7rem}
+#bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d8bff,#b06bff);box-shadow:0 0 12px #8a5cff}
+#pct{font:400 .85rem Manrope,sans-serif;color:var(--dim)}
+
+/* fallback when WebGL is unavailable: static starry gradient, content still readable */
+.no-gl body{background:#000}
+.no-gl #scene,.no-gl .tag,.no-gl .dots,.no-gl .hint{display:none}
+.no-gl section{height:auto;min-height:80vh;padding-top:4rem;padding-bottom:4rem}
+
+/* phones: bottom sheets so the 3D scene stays visible above the text */
+@media (max-width:760px){
+  section,section.r{justify-content:flex-start;align-items:flex-end;padding-bottom:7vh}
+  .hero{padding-bottom:12vh}
+  .panel{width:100%;padding:1rem 1.1rem;background:rgba(0,0,0,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:0 12px 12px 0;max-height:52svh;overflow:auto}
+  .dots{right:.5rem;gap:.7rem}
+  .hint{bottom:.5rem;font-size:.75rem}
+  .time li{grid-template-columns:5rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+h3{font:700 .8rem Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.3rem 0 .5rem}
+.phone{margin:.9rem 0 0}.phone a{text-decoration:none;color:var(--dim)}.phone a:hover{color:var(--accent)}
+.skills li{grid-template-columns:5.6rem 1fr;align-items:start;padding:.6rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips i,.chips .chip{font:inherit;font-style:normal;font-size:.8rem;line-height:1.5;padding:.12rem .6rem;border-radius:999px;color:var(--ink);background:rgba(0,0,0,.5)}
+.chips i{border:1px solid rgba(163,171,214,.3);color:var(--dim)}
+.chips .chip{border:1px solid var(--accent);cursor:pointer;transition:background .2s,color .2s}
+.chips .chip:hover,.chips .chip:focus-visible{background:var(--accent);color:#000}
+.usedin{margin:.9rem 0 0;font-size:.88rem;min-height:3.2em}.usedin b{color:var(--accent)}
+@media (max-width:760px){.skills li{grid-template-columns:4.6rem 1fr}.panel{max-height:56svh}}
+
+/* accessibility */
+.skip{position:fixed;left:.8rem;top:-4rem;z-index:30;background:var(--accent);color:#000;padding:.5rem .9rem;border-radius:8px;font:600 .9rem Manrope,sans-serif;text-decoration:none}
+.skip:focus{top:.8rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 6px rgba(0,0,0,.85)}
+.tag:focus-visible{background:var(--accent);color:#000}
+.viewtoggle{position:fixed;top:.9rem;right:1.1rem;z-index:5;font:600 .8rem Manrope,sans-serif;color:var(--ink);background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--accent);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.viewtoggle:hover{background:var(--accent);color:var(--bg)}
+.no-gl .viewtoggle{display:none}
+
+/* simple view: plain scrolling page, no 3D (also saves battery) */
+.simple body{background:#000}
+.simple #scene,.simple .tag,.simple .dots,.simple .hint{display:none}
+.simple section,.simple section.r{height:auto;min-height:70vh;justify-content:flex-start;padding-top:4rem;padding-bottom:4rem}
+.simple .hero{min-height:80vh}
+
+/* skill tooltip */
+.skilltip{position:fixed;left:0;top:0;z-index:6;max-width:17rem;padding:.6rem .8rem;border:1px solid var(--accent);border-radius:10px;background:rgba(0,0,0,.9);font-size:.8rem;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .15s}
+.skilltip.on{opacity:1}
+.skilltip b{display:block;color:var(--accent);margin-bottom:.2rem}
+.skilltip span{display:block;color:var(--ink)}
+@media (max-width:760px){.viewtoggle{top:.5rem;right:2rem;padding:.3rem .7rem}}
+
+/* ---- fly-in mode: every section is a fixed layer; JS fades layers by scroll position ---- */
+.gl:not(.simple) #story{height:var(--story-h,1200vh)}
+.gl:not(.simple) section{position:fixed;inset:0;height:auto;visibility:hidden;opacity:var(--o,0)}
+.gl:not(.simple) .hero>div{transform:translateY(calc((1 - var(--o,1)) * -48px))}
+.gl:not(.simple) .panel{opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0)) * 30px));visibility:hidden;pointer-events:none}
+
+/* planet name shown on arrival, before you dive in */
+.ptitle{display:none}
+.gl:not(.simple) .ptitle{display:block;position:absolute;top:50%;left:clamp(1.25rem,7vw,6rem);max-width:calc(100% - 2.5rem);pointer-events:none;opacity:var(--t,0);transform:translateY(calc(-50% + (1 - var(--t,0)) * 36px))}
+.gl:not(.simple) section.r .ptitle{left:auto;right:clamp(1.25rem,7vw,6rem);text-align:right}
+.ptitle small{display:block;font:600 .8rem Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.ptitle b{display:block;font:800 clamp(2.8rem,9.5vw,8rem)/.95 Syne,sans-serif;letter-spacing:-.04em;color:var(--ink);text-shadow:0 0 50px var(--accent),0 2px 24px #000}
+.ptitle span{display:inline-block;margin-top:1.1rem;font:600 .9rem Manrope,sans-serif;color:var(--dim);padding-bottom:.25rem;border-bottom:2px solid var(--accent);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+
+/* tinted veil that closes in as you enter a planet */
+#veil{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,.92));box-shadow:inset 0 0 22vmin -2vmin var(--accent)}
+
+/* plain layouts: undo everything above */
+.simple #story,.no-gl #story{height:auto}
+.simple section,.no-gl section{position:static!important;visibility:visible!important;opacity:1!important}
+.simple .panel,.no-gl .panel{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important}
+.simple .hero>div,.no-gl .hero>div{transform:none!important}
+.simple .ptitle,.no-gl .ptitle,.simple #veil,.no-gl #veil{display:none!important}
+
+@media (max-width:760px){
+  .gl:not(.simple) .ptitle,.gl:not(.simple) section.r .ptitle{top:auto;bottom:14vh;left:1.25rem;right:1.25rem;text-align:left;transform:translateY(calc((1 - var(--t,0)) * 36px))}
+  .ptitle b{font-size:clamp(2.6rem,15vw,4.5rem)}
+}
+@media (prefers-reduced-motion:reduce){.ptitle span{animation:none}}
+
+/* inside a planet: content sits in the centre of the screen */
+@media (min-width:761px){
+  .gl:not(.simple) :is(#projects,#skills,#education,#connect){justify-content:center}
+  .gl:not(.simple) :is(#skills,#education) .panel{width:min(40rem,100%);padding:2rem 2.3rem;border:1px solid rgba(160,170,255,.25);border-radius:22px;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 50px -16px var(--accent)}
+  .gl:not(.simple) :is(#projects,#skills,#education) h2{text-align:center}
+}
+.panel.wide{width:min(72rem,100%);padding:0;border:0;background:none;text-shadow:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+.panel.wide .back{display:block;margin:1.4rem auto 0}
+
+/* connect: two glass cards */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.card{padding:2rem 2.2rem;border:1px solid rgba(160,170,255,.25);border-radius:22px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 50px -16px var(--accent)}
+.card h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.heart{color:#ff2d95}
+.ci{display:flex;align-items:center;gap:1rem;margin-top:1.15rem;text-decoration:none}
+.ci i{flex:none;width:3.2rem;height:3.2rem;border:1.5px solid var(--accent);border-radius:50%;display:grid;place-items:center;color:var(--accent);transition:background .2s,color .2s}
+.ci:hover i,.ci:focus-visible i{background:var(--accent);color:#000}
+.ci b{display:block;font:700 1.05rem Syne,sans-serif}
+.ci small{color:var(--dim);font-size:.95rem;word-break:break-all}
+.card label{display:block;margin:1rem 0 .4rem;font-size:.9rem;color:var(--dim)}
+.card input,.card textarea{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.6);border:1px solid rgba(160,170,255,.28);border-radius:12px;padding:.75rem 1rem}
+.card textarea{resize:vertical;min-height:6rem}
+.card input::placeholder,.card textarea::placeholder{color:rgba(163,171,214,.6)}
+.card input:focus,.card textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.send{width:100%;margin-top:1.3rem;display:flex;gap:.6rem;align-items:center;justify-content:center;font:700 1rem Manrope,sans-serif;padding:.95rem;border:0;border-radius:12px;background:#ff2d95;color:#fff;cursor:pointer;transition:filter .2s,transform .2s}
+.send:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.formmsg{min-height:1.4em;margin:.8rem 0 0;font-size:.85rem}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.panel.wide{max-height:62svh;overflow:auto;background:none;padding:0}.card{padding:1.2rem}}
+
+/* projects: image cards */
+.panel.wide h2{text-align:center;margin-bottom:1rem}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.pcard{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(160,170,255,.25);border-radius:22px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 50px -18px var(--accent);transition:transform .3s,box-shadow .3s,border-color .3s}
+.pcard:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 0 44px -8px var(--accent)}
+.pshot{position:relative;height:clamp(8.5rem,25vh,14rem);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.01)),radial-gradient(circle at 30% 30%,rgba(120,140,255,.25),transparent 60%);border-bottom:1px solid rgba(160,170,255,.18);display:grid;place-items:center}
+.pshot::after{content:attr(data-label);font:600 .85rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.pcard img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top}
+.pbody{display:flex;flex-direction:column;flex:1;padding:1.2rem 1.6rem 1.5rem}
+.pcard h3{font:700 clamp(1.25rem,2.2vw,1.65rem) Syne,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:0 0 .6rem}
+.pcard p{font-size:.95rem;line-height:1.6;margin:0 0 1rem}
+.ptags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.ptags span{font-size:.82rem;padding:.2rem .85rem;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:rgba(0,0,0,.5);transition:background .2s,color .2s,box-shadow .2s}
+.ptags span:hover{background:var(--accent);color:#000;box-shadow:0 0 14px var(--accent)}
+.pbtn{margin-top:auto;align-self:flex-start;display:inline-flex;gap:.5rem;align-items:center;padding:.6rem 1.1rem;border:1px solid var(--accent);border-radius:10px;text-decoration:none;font:600 .95rem Manrope,sans-serif;color:var(--ink);transition:background .2s,color .2s,box-shadow .2s}
+.pbtn:hover,.pbtn:focus-visible{background:var(--accent);color:#000;box-shadow:0 0 18px var(--accent)}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.pshot{height:10rem}}
+
+/* every skill chip glows on hover */
+.chips i,.chips .chip{transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.chips i{cursor:default}
+.chips i:hover,.chips .chip:hover,.chips .chip:focus-visible{background:var(--accent);color:#000;border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+
+/* pure OLED black: soft body text, bright headings */
+html,body{background:#000}
+h1,h2,.ptitle b{color:#fff}
+
+/* every skill chip is the same glowing button */
+.chips .chip{border:1px solid var(--accent);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.chips .chip:hover,.chips .chip:focus-visible{background:var(--accent);color:#000;box-shadow:0 0 18px 3px var(--accent);transform:translateY(-2px) scale(1.06)}
+
+.viewtoggle{text-decoration:none;display:inline-block}
+
+/* resume / hero buttons */
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;pointer-events:auto}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.4rem;border:1px solid var(--accent);border-radius:999px;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,transform .2s}
+.btn.primary{background:var(--accent);color:#000}
+.btn.ghost{background:rgba(0,0,0,.5);color:var(--ink)}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 20px 2px var(--accent);transform:translateY(-2px)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:var(--accent);color:#000}
+a.send{text-decoration:none}
+.ci + a.send{margin-top:1.5rem}
+/* =====================================================
+   RESPONSIVE FIXES: tablets & phones only
+   (desktop > 1024px is not affected)
+   ===================================================== */
+
+/* never allow sideways scroll; wrap long words instead of overflowing */
+html{overflow-x:clip}
+h1,h2,h3,p,b,small,.rows a,.ci small{overflow-wrap:anywhere}
+
+/* ---------- TABLETS (761px - 1024px) ---------- */
+@media (min-width:761px) and (max-width:1024px){
+  section{padding-left:clamp(1.5rem,5vw,3rem);padding-right:clamp(1.5rem,5vw,3rem)}
+  h1{font-size:clamp(3rem,10vw,5.5rem)}
+  h2{font-size:clamp(1.8rem,4.6vw,2.6rem)}
+  .hero p{font-size:1.05rem}
+
+  /* fixed layers can't scroll, so let panels scroll inside themselves */
+  .gl:not(.simple) .panel{max-height:80svh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .gl:not(.simple) .panel.wide{max-height:82svh;padding:0 .25rem .5rem}
+  .gl:not(.simple) :is(#skills,#education) .panel{width:min(36rem,100%);padding:1.5rem 1.7rem}
+
+  .ptitle b{font-size:clamp(3rem,11vw,6rem)}
+  .pgrid,.cgrid{gap:1.1rem}
+  .pshot{height:clamp(6.5rem,17vh,10rem)}
+  .pbody{padding:1rem 1.2rem 1.2rem}
+  .pcard p{font-size:.9rem;line-height:1.5;margin-bottom:.8rem}
+  .ptags{margin-bottom:.9rem}
+  .card{padding:1.4rem 1.5rem}
+  .viewtoggle{top:.8rem;right:2.2rem}
+  .dots{right:.9rem}
+}
+
+/* ---------- PHONES (760px and below) ---------- */
+@media (max-width:760px){
+  body{font-size:1rem;line-height:1.6}
+  section,section.r{
+    padding-left:1rem;padding-right:1rem;
+    padding-bottom:calc(7vh + env(safe-area-inset-bottom,0px))
+  }
+  .hero{padding-bottom:calc(12vh + env(safe-area-inset-bottom,0px))}
+  h1{font-size:clamp(2.3rem,12.5vw,3.6rem);line-height:1.02}
+  h2{font-size:clamp(1.6rem,7vw,2.1rem);margin-bottom:.8rem}
+  .hero p{font-size:1rem;max-width:100%}
+  .ptitle small{font-size:.72rem;letter-spacing:.18em}
+
+  /* hero buttons */
+  .cta{gap:.6rem}
+  .btn{flex:1 1 auto;justify-content:center;padding:.8rem 1rem;font-size:.9rem}
+
+  /* bottom-sheet panels */
+  .gl:not(.simple) .panel{max-height:56svh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .gl:not(.simple) .panel.wide{max-height:70svh;padding:0}
+  .panel{padding:.9rem 1rem}
+  .panel.wide h2{margin-bottom:.7rem}
+
+  /* tidy lists */
+  .rows b{font-size:1.02rem}
+  .rows small{font-size:.9rem}
+  .time li{grid-template-columns:4.8rem 1fr;gap:.7rem}
+  .skills li{grid-template-columns:4.4rem 1fr}
+  .chips i,.chips .chip{font-size:.78rem;padding:.2rem .6rem}
+  .usedin{font-size:.85rem}
+
+  /* project cards */
+  .pgrid{gap:1rem}
+  .pshot{height:9rem}
+  .pbody{padding:1rem 1.1rem 1.2rem}
+  .pcard h3{font-size:1.2rem}
+  .pcard p{font-size:.9rem;line-height:1.55}
+  .ptags span{font-size:.76rem;padding:.15rem .65rem}
+  .pbtn{align-self:stretch;justify-content:center;padding:.7rem 1rem}
+
+  /* connect cards + form (16px stops iOS auto-zoom on focus) */
+  .cgrid{gap:1rem}
+  .card{padding:1.1rem 1.1rem 1.3rem;border-radius:18px}
+  .ci{gap:.8rem}
+  .ci i{width:2.8rem;height:2.8rem}
+  .ci b{font-size:1rem}
+  .ci small{font-size:.88rem}
+  .card input,.card textarea{font-size:16px;padding:.7rem .9rem}
+  .send{padding:.85rem;font-size:.95rem}
+
+  /* controls */
+  .viewtoggle{top:calc(.5rem + env(safe-area-inset-top,0px));right:.7rem;font-size:.75rem;padding:.35rem .75rem}
+  .dots{right:.4rem;gap:.8rem}
+  .hint{bottom:calc(.5rem + env(safe-area-inset-bottom,0px));font-size:.72rem}
+
+  /* simple view: no nested scrolling, normal page flow */
+  .simple .panel,.no-gl .panel,
+  .simple .panel.wide,.no-gl .panel.wide{max-height:none;overflow:visible}
+  .simple section,.simple section.r{padding-bottom:3rem}
+}
+
+/* very small phones */
+@media (max-width:380px){
+  h1{font-size:2.2rem}
+  .time li{grid-template-columns:4rem 1fr}
+  .skills li{grid-template-columns:3.9rem 1fr}
+  .btn{width:100%}
+  .card{padding:1rem}
+  .ci i{width:2.5rem;height:2.5rem}
+}
+
+/* ---------- TOUCH DEVICES ---------- */
+@media (pointer:coarse){
+  /* bigger tap area for the side dots without changing how they look */
+  .dots button{position:relative}
+  .dots button::after{content:"";position:absolute;inset:-.7rem}
+  .tag{padding:.55rem 1rem;font-size:.85rem}
+  .back,.pbtn,.btn,.send{min-height:44px}
+}
+
+/* no "stuck" hover effects on touch screens */
+@media (hover:none){
+  .pcard:hover,.btn:hover,.send:hover,.chips .chip:hover{transform:none}
+  .pcard:hover{box-shadow:0 0 50px -18px var(--accent);border-color:rgba(160,170,255,.25)}
+}
+
+/* ---------- PHONES IN LANDSCAPE (short screens) ---------- */
+@media (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+  h1{font-size:clamp(2rem,7vw,3rem)}
+  h2{font-size:1.5rem;margin-bottom:.5rem}
+  .hero{padding-bottom:1.5rem}
+  .hero p{font-size:.95rem;margin-top:.6rem}
+  section,section.r{align-items:center;padding-top:2.6rem;padding-bottom:1rem}
+  .gl:not(.simple) .panel{max-height:82svh}
+  .gl:not(.simple) .panel.wide{max-height:86svh}
+  .gl:not(.simple) :is(#skills,#education) .panel{padding:1rem 1.3rem}
+  .ptitle b{font-size:clamp(2.2rem,8vw,4rem)}
+  .ptitle small{margin-bottom:.4rem}
+  .pshot{height:5.5rem}
+  .pbody{padding:.8rem 1rem 1rem}
+  .pcard p{font-size:.85rem;margin-bottom:.6rem}
+  .card{padding:1rem 1.2rem}
+  .ci{margin-top:.7rem}
+  .hint{display:none}
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="loading">
+<head>
+<meta name="google-site-verification" content="qjfYnqV0zWOLNB24TD8M_l1J8xFzghZRtE81AnxTeUc" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhushan Baviskar | Full-Stack Developer 3D Portfolio</title>
+<meta name="description" content="Portfolio of Bhushan Baviskar, Computer Engineering student and full-stack developer. Explore it by zooming through a galaxy.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="simple/logo.png">
+<link rel="canonical" href="https://bhushancodes07.github.io/bhushanbaviskar-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bhushan Baviskar | Full-Stack Developer 3D Portfolio">
+<meta property="og:description" content="Computer Engineering student building full-stack web apps and AI tools. Fly through a 3D galaxy to explore my projects and skills.">
+<meta property="og:url" content="https://bhushancodes07.github.io/bhushanbaviskar-portfolio/">
+<meta property="og:image" content="https://bhushancodes07.github.io/bhushanbaviskar-portfolio/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bhushan Baviskar | Full-Stack Developer 3D Portfolio">
+<meta name="twitter:image" content="https://bhushancodes07.github.io/bhushanbaviskar-portfolio/assets/og-image.png">
+<noscript><meta http-equiv="refresh" content="0;url=simple/"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bhushan Baviskar","jobTitle":"Computer Engineering Student","url":"https://bhushancodes07.github.io/bhushanbaviskar-portfolio/","sameAs":["https://github.com/bhushancodes07","https://www.linkedin.com/in/bhushan-baviskar-4156163ba"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Syne:wght@700;800&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<div id="loader" role="status">
+  <div>
+    <p>Entering the galaxy</p>
+    <div class="track"><i id="bar"></i></div>
+    <b id="pct">0%</b>
+  </div>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<a class="viewtoggle" id="viewToggle" href="simple/" title="Open the simple, fast-loading version of this portfolio">Simple view</a>
+<div class="skilltip" id="skilltip" role="status" aria-live="polite"></div>
+
+<!-- floating labels, positioned over 3D objects by main.js -->
+<button class="tag" data-sec="1">Zoom in to meet me</button>
+<button class="tag" data-sec="2">Projects</button>
+<button class="tag" data-sec="3">My Skills</button>
+<button class="tag" data-sec="4">Education</button>
+<button class="tag" data-sec="5">Connect</button>
+
+<nav class="dots" aria-label="Sections">
+  <button data-sec="0" aria-label="Galaxy" title="Galaxy"></button>
+  <button data-sec="1" aria-label="About me" title="About me"></button>
+  <button data-sec="2" aria-label="Projects" title="Projects"></button>
+  <button data-sec="3" aria-label="My Skills" title="My Skills"></button>
+  <button data-sec="4" aria-label="Education" title="Education"></button>
+  <button data-sec="5" aria-label="Connect" title="Connect"></button>
+</nav>
+
+<p class="hint">Scroll to fly through the galaxy. Click a planet, or use the left and right arrow keys, to travel there.</p>
+
+<main id="story">
+
+  <section id="home" aria-labelledby="home-h" class="hero">
+    <div>
+      <h1 class="mask" id="home-h"><span>Bhushan Baviskar</span></h1>
+      <p>Computer Engineering student building full-stack web apps and AI tools with Python.</p>
+      <div class="cta">
+        <a class="btn primary" href="assets/Bhushan_resume.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume</a>
+        <button type="button" class="btn ghost" data-sec="2">View Projects</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h" class="r">
+    <div class="panel">
+      <h2 id="about-h">About me</h2>
+      <p>I'm a B.Tech Computer Engineering student at Xavier Institute of Engineering (2025&ndash;2029) with a CGPA of 8.7. I like building complete products, from the Python and Flask back end to the screens people actually click through.</p>
+      <p>Recently I built Chatur, an AI chatbot powered by the Google Gemini API, and SkyManage, a full-stack airport management system. I'm also exploring cyber security and generative AI.</p>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-h" class="r">
+    <div class="ptitle" aria-hidden="true"><small>Planet 01 of 04</small><b>Projects</b><span>Keep scrolling to enter</span></div>
+    <div class="panel wide">
+      <h2 id="projects-h">Projects</h2>
+      <div class="pgrid">
+        <article class="pcard">
+          <!-- PROJECT IMAGE: save your picture as assets/skymanage.webp (any size, wide works best; change the file name here if you use another) -->
+          <div class="pshot" data-label="SkyManage 2.0 image goes here"><img src="assets/skymanage.webp" alt="SkyManage 2.0 home page with login screen and feature highlights" loading="lazy" onerror="this.remove()"></div>
+          <div class="pbody">
+            <h3>SkyManage 2.0</h3>
+            <p>SkyManage 2.0 is a full-stack Airport Management and Flight Booking System with role-based Passenger and Admin portals. Passengers can search flights, book tickets and manage bookings, while admins manage flights, airlines, gates, employees and view revenue reports.</p>
+            <div class="ptags"><span>Python</span><span>Flask</span><span>MySQL</span><span>Jinja2</span><span>Chart.js</span><span>HTML/CSS/JS</span></div>
+            <a class="pbtn" href="https://github.com/bhushancodes07/SkyManage2.0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+          </div>
+        </article>
+        <article class="pcard">
+          <!-- PROJECT IMAGE: save your picture as assets/chatur.webp (any size, wide works best; change the file name here if you use another) -->
+          <div class="pshot" data-label=""><img style="object-fit:contain" src="assets/chatur.webp" alt="Chatur chatbot logo with a friendly robot mascot" loading="lazy" onerror="this.remove()"></div>
+          <div class="pbody">
+            <h3>Chatur Chatbot</h3>
+            <p>Chatur is an AI-powered chatbot developed using Python. It provides an interactive chat interface and is designed to assist users with their queries.</p>
+            <div class="ptags"><span>Python</span><span>Tkinter</span><span>AI</span></div>
+            <a class="pbtn" href="https://github.com/bhushancodes07/chatur_chatbot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="ptitle" aria-hidden="true"><small>Planet 02 of 04</small><b>My Skills</b><span>Keep scrolling to enter</span></div>
+    <div class="panel">
+      <h2 id="skills-h">My Skills</h2>
+      <ul class="rows time skills">
+        <li><span>Languages</span><div class="chips"><button type="button" class="chip" data-used="Chatur, SkyManage">Python</button><button type="button" class="chip" data-used="">C</button><button type="button" class="chip" data-used="">Java</button><button type="button" class="chip" data-used="SkyManage">SQL</button></div></li>
+        <li><span>Web</span><div class="chips"><button type="button" class="chip" data-used="SkyManage">HTML</button><button type="button" class="chip" data-used="SkyManage">CSS</button><button type="button" class="chip" data-used="SkyManage">JavaScript</button><button type="button" class="chip" data-used="SkyManage">Flask</button><button type="button" class="chip" data-used="SkyManage">Jinja2</button><button type="button" class="chip" data-used="SkyManage">Chart.js</button></div></li>
+        <li><span>Database</span><div class="chips"><button type="button" class="chip" data-used="SkyManage">MySQL</button></div></li>
+        <li><span>Tools</span><div class="chips"><button type="button" class="chip" data-used="Chatur">Git</button><button type="button" class="chip" data-used="Chatur">GitHub</button><button type="button" class="chip" data-used="">VS Code</button><button type="button" class="chip" data-used="SkyManage">MySQL Workbench</button><button type="button" class="chip" data-used="Chatur">Tkinter</button></div></li>
+        <li><span>APIs</span><div class="chips"><button type="button" class="chip" data-used="Chatur">Google Gemini API</button><button type="button" class="chip" data-used="Chatur">REST APIs</button></div></li>
+        <li><span>Soft skills</span><div class="chips"><button type="button" class="chip" data-used="">Problem Solving</button><button type="button" class="chip" data-used="">Team Collaboration</button><button type="button" class="chip" data-used="">Communication</button></div></li>
+      </ul>
+      <p class="usedin" id="usedin">Hover, focus or tap a highlighted skill to see which project used it. Each orbiting satellite is one skill group.</p>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-h" class="r">
+    <div class="ptitle" aria-hidden="true"><small>Planet 03 of 04</small><b>Education</b><span>Keep scrolling to enter</span></div>
+    <div class="panel">
+      <h2 id="education-h">Education</h2>
+      <ul class="rows time">
+        <li><span>2025 &ndash; 2029</span><div><b>B.Tech, Computer Engineering</b><small>Xavier Institute of Engineering &middot; CGPA 8.7</small></div></li>
+      </ul>
+      <h3>Certifications</h3>
+      <ul class="rows time">
+        <li><span>May 2026</span><div><b>Cyber Security Job Analyst Simulation</b><small>Forage</small></div></li>
+        <li><span>June 2026</span><div><b>What is Generative AI?</b><small>LinkedIn</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="connect" aria-labelledby="connect-h">
+    <div class="ptitle" aria-hidden="true"><small>Planet 04 of 04</small><b>Connect</b><span>Keep scrolling to enter</span></div>
+    <div class="panel wide">
+      <div class="cgrid">
+        <div class="card">
+          <h2 id="connect-h">Let's Connect</h2>
+          <p>Have a project idea, internship opportunity, or just want to connect? Feel free to reach out. I'd love to hear from you <span class="heart" aria-hidden="true">&#10084;</span>.</p>
+          <a class="ci" href="mailto:bhushanbaviskar663@gmail.com"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><b>Email</b><small>bhushanbaviskar663@gmail.com</small></span></a>
+          <a class="ci" href="tel:+918149137151"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><b>Phone</b><small>+91 8149137151</small></span></a>
+          <a class="ci" href="https://www.linkedin.com/in/bhushan-baviskar-4156163ba" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></i><span><b>LinkedIn</b><small>Connect with me</small></span></a>
+          <a class="ci" href="https://github.com/bhushancodes07" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></i><span><b>GitHub</b><small>View my projects</small></span></a>
+          <a class="send" href="assets/Bhushan_resume.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume</a>
+        </div>
+        <form class="card" id="cform">
+          <h2>Send Me a Message</h2>
+          <label for="cf-name">Your Name</label><input id="cf-name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
+          <label for="cf-email">Your Email</label><input id="cf-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+          <label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text" placeholder="Enter subject">
+          <label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="4" placeholder="Write your message..." required></textarea>
+          <button class="send" type="submit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Message</button>
+          <p class="formmsg" id="formmsg" role="status"></p>
+        </form>
+      </div>
+      <button class="back" data-sec="0">Zoom back out to the galaxy</button>
+    </div>
+  </section>
+
+</main>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="main.js"></script>
+</body>
+</html>

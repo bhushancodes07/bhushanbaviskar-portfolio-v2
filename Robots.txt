@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bhushancodes07.github.io/bhushanbaviskar-portfolio/sitemap.xml
