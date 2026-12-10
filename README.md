@@ -4,7 +4,7 @@
 
 **An interactive 3D galaxy portfolio, with a fast, lightweight version for everyone else.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-open-4da6ff?style=for-the-badge)](https://bhushancodes07.github.io/bhushanbaviskar-portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open-4da6ff?style=for-the-badge)](https://bhushanportfolio.runs-on.dev/?stay=1)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
